@@ -1,0 +1,47 @@
+Metadata-Version: 2.4
+Name: shodan-tools
+Version: 0.1.0
+Summary: Command line tools for running Shodan searches across multiple network ranges
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: keyring>=25.6.0
+Requires-Dist: shodan>=1.31.0
+Requires-Dist: typer>=0.16.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.0; extra == "dev"
+
+# shodan-tools
+
+Command line tools for running Shodan searches across multiple network ranges listed in a file.
+
+## Planned workflow
+
+1. Store the API key once in the system keyring.
+2. Run a search across all ranges in a file.
+3. Save merged results to a timestamped JSON file by default, or CSV when requested.
+
+## Commands
+
+Store your API key:
+
+```bash
+shodan-tools auth set-key
+```
+
+Run a search using structured fields:
+
+```bash
+shodan-tools search --ranges-file ranges.txt --product Apache --version 3.2.4
+```
+
+Run a search using a raw Shodan query fragment:
+
+```bash
+shodan-tools search --ranges-file ranges.txt --query 'product:Apache version:3.2.4'
+```
+
+Export to CSV:
+
+```bash
+shodan-tools search --ranges-file ranges.txt --query 'product:Apache version:3.2.4' --format csv
+```

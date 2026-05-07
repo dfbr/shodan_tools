@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shodan-tools"
+version = "0.1.0"
+description = "Command line tools for running Shodan searches across multiple network ranges"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "keyring>=25.6.0",
+  "shodan>=1.31.0",
+  "typer>=0.16.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+shodan-tools = "shodan_tools.cli:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
